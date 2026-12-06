@@ -1,0 +1,26 @@
+@startuml c4-context
+!include <C4/C4_Context>
+
+title rmu-mfe-core - System context
+
+Person(user, "Player or game master", "Reads the rules of a realm and edits the catalogs they own.")
+System(core, "rmu-mfe-core", "Micro frontend for the catalogs and rule tables of RMU Engine.")
+System_Ext(shell, "rmu-mfe-shell", "Host application: sign-in, layout and routes to the remotes.")
+System_Ext(assets, "rmu-mfe-assets", "Static images and translations.")
+System_Ext(core_api, "rmu-api-core", "Catalogs and rule tables.")
+System_Ext(tables_api, "rmu-api-attack-tables", "Attack, critical and fumble tables.")
+System_Ext(users_api, "rmu-api-users", "Users and friendships.")
+System_Ext(media_api, "rmu-api-media", "Images uploaded by users.")
+System_Ext(keycloak, "Keycloak", "Identity provider of the rmu realm.")
+
+Rel(user, shell, "Opens RMU Engine in", "HTTPS")
+Rel(shell, core, "Loads and mounts under /core", "Module Federation")
+Rel(shell, keycloak, "Signs the user in", "OIDC")
+Rel(core, core_api, "Reads and changes catalogs, resolves maneuvers and resistance rolls", "REST/HTTPS")
+Rel(core, tables_api, "Reads the combat tables", "REST/HTTPS")
+Rel(core, users_api, "Reads the friends a realm can be shared with", "REST/HTTPS")
+Rel(core, media_api, "Uploads the images of the catalogs", "REST/HTTPS")
+Rel(core, assets, "Loads images and translations", "HTTPS")
+
+SHOW_LEGEND()
+@enduml

@@ -8,7 +8,9 @@
     "start": "webpack serve --mode development",
     "start:live": "webpack serve --mode development --live-reload --hot",
     "lint": "eslint src",
-    "lint-fix": "eslint \"{src,test}/**/*.ts\" --fix",
+    "lint-fix": "eslint src --fix",
+    "format": "prettier --write src",
+    "typecheck": "tsc --noEmit",
     "prepare": "husky",
     "release": "semantic-release --no-ci"
   },
