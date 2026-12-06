@@ -1,0 +1,39 @@
+# The core remote as a container on the Docker network of rmu-platform, in place of the one its stack starts.
+# It publishes no port: the gateway of rmu-platform serves it at http://localhost/mfe/core/.
+# Run it with `make compose-up`.
+services:
+  rmu-mfe-core:
+    profiles:
+      - application
+    image: ${IMAGE_NAME:-labcabrera/rmu-mfe-core}:${IMAGE_TAG:-local}
+    build:
+      context: .
+      additional_contexts:
+        shared-lib: ${SHARED_LIB_DIR:-../rmu-react-shared-lib}
+    container_name: rmu-mfe-core
+    # Only read when the remote is loaded outside the shell: inside it, the configuration of the shell applies.
+    environment:
+      RMU_MFE_ASSETS_URI: /mfe/assets/
+      RMU_MFE_MEDIA_URI: /media/
+      RMU_API_CORE_URI: /api/core/v1
+      RMU_API_STRATEGIC_URI: /api/strategic/v1
+      RMU_API_TACTICAL_URI: /api/tactical/v1
+      RMU_API_ATTACK_TABLES_URI: /api/attack-tables/v1
+      RMU_API_ITEMS_URI: /api/items/v1
+      RMU_API_NPC_NAMES_URI: /api/npc-names/v1
+      RMU_API_NPCS_URI: /api/npcs/v1
+      RMU_API_SPELLS_URI: /api/spells/v1
+      RMU_API_USERS_URI: /api/users/v1
+      RMU_API_MEDIA_URI: /api/media/v1
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://127.0.0.1/env-config.js | grep -q __RMU_CONFIG__"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    networks:
+      - rmu-network
+
+networks:
+  rmu-network:
+    external: true
