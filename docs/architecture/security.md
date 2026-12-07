@@ -33,7 +33,7 @@ Not applicable. The project has no secrets: its runtime configuration is public 
 
 ## Sensitive data
 
-The application shows the names of the friends a realm is shared with, read from rmu-api-users. This project writes nothing to the browser storage. API responses are cached in memory by React Query and are lost when the page is closed.
+The application shows the names of the friends a realm is shared with, read from rmu-api-users. The lists keep display preferences in the local storage of the browser, through the shared library: the view chosen for a list (`rmu.view.core.<list>`) and whether its filter panel is shown (`rmu.filters.core.<list>`). They hold no personal data. API responses are cached in memory by React Query and are lost when the page is closed.
 
 ## API security profile
 
