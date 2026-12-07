@@ -1,3 +1,10 @@
+# [0.9.0](https://github.com/labcabrera/rmu-mfe-core/compare/0.8.0...0.9.0) (2026-12-07)
+
+
+### Features
+
+* warband costs tab of the realm ([5a53e67](https://github.com/labcabrera/rmu-mfe-core/commit/5a53e67d2266cda2df84fc57bbcf63b942b9cd52))
+
 # [0.8.0](https://github.com/labcabrera/rmu-mfe-core/compare/0.7.5...0.8.0) (2026-11-11)
 
 
