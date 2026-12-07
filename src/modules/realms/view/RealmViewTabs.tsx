@@ -6,6 +6,7 @@ import { Tabs, Tab, Box } from '@mui/material';
 import { AddButton, canEditEntity, imageBaseUrl, Realm } from '@labcabrera-rmu/rmu-react-shared-lib';
 import RealmViewEnumerations from './RealmViewEnumerations';
 import RealmViewRaces from './RealmViewRaces';
+import RealmViewWarbandCosts from './RealmViewWarbandCosts';
 
 type RealmViewTabsProps = {
   realm: Realm;
@@ -43,6 +44,7 @@ const RealmViewTabs: FC<RealmViewTabsProps> = ({ realm, initialTab = 0 }) => {
           <Tab label={t('regions')} />
           <Tab label={t('religions')} />
           <Tab label={t('historic')} />
+          <Tab label={t('warband-costs')} />
         </Tabs>
 
         <Box sx={{ ml: 2, display: value === 0 && writable ? 'block' : 'none' }}>
@@ -88,6 +90,10 @@ const RealmViewTabs: FC<RealmViewTabsProps> = ({ realm, initialTab = 0 }) => {
             imageUrl={`${imageBaseUrl}images/generic/realm.png`}
           />
         )}
+      </Box>
+
+      <Box role="tabpanel" hidden={value !== 5} sx={{ p: 2 }}>
+        {value === 5 && <RealmViewWarbandCosts realm={realm} />}
       </Box>
     </Box>
   );
