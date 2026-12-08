@@ -1,3 +1,17 @@
+# [0.10.0](https://github.com/labcabrera/rmu-mfe-core/compare/0.9.0...0.10.0) (2026-12-08)
+
+
+### Bug Fixes
+
+* empty flaw picker after adding a row ([fd1207a](https://github.com/labcabrera/rmu-mfe-core/commit/fd1207a7f91ae317b97c688773eb63fafd880acd))
+
+
+### Features
+
+* leave flaws of a missing talent out of the generated table ([30a2eed](https://github.com/labcabrera/rmu-mfe-core/commit/30a2eed97c7bd474846447897a88c341e8e2e2e4))
+* show and search talents and flaws in the user language ([cd9a706](https://github.com/labcabrera/rmu-mfe-core/commit/cd9a706f9b5b54d7032f007834cc692a7e789615))
+* warband flaw table of a realm ([e9b61f2](https://github.com/labcabrera/rmu-mfe-core/commit/e9b61f253291a01454f93abbb58667614161d864))
+
 # [0.9.0](https://github.com/labcabrera/rmu-mfe-core/compare/0.8.0...0.9.0) (2026-12-07)
 
 
