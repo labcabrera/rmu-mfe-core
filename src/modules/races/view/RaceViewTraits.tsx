@@ -20,6 +20,8 @@ import {
   Trait,
   TraitTypeChip,
   useNotify,
+  useTraitDescription,
+  useTraitName,
 } from '@labcabrera-rmu/rmu-react-shared-lib';
 import { romanNumeral } from '../../shared/display/StatChips';
 import AddRaceTraitDialog from './traits/AddRaceTraitDialog';
@@ -92,6 +94,8 @@ const RaceViewTraits: FC<{
 }> = ({ race, setRace, editable = true }) => {
   const auth = useAuth();
   const { t } = useTranslation();
+  const translatedName = useTraitName();
+  const translatedDescription = useTraitDescription();
   const notify = useNotify();
   const [addDialogOpen, setAddDialogOpen] = useState(false);
   const [traitToDelete, setTraitToDelete] = useState<RaceTrait>();
@@ -116,7 +120,8 @@ const RaceViewTraits: FC<{
       .catch(notify.error);
   };
 
-  const traitName = (id: string) => t(id, { defaultValue: catalog.get(id)?.name ?? id });
+  const traitName = (id: string) => translatedName(id, catalog.get(id)?.name);
+  const traitDescription = (id: string) => translatedDescription(id, catalog.get(id)?.description);
 
   return (
     <Bento>
@@ -137,7 +142,7 @@ const RaceViewTraits: FC<{
                     details={[
                       raceTrait.modifier ? `${t('modifier')}: ${raceTrait.modifier}` : null,
                       raceTrait.description ?? null,
-                      trait?.description ?? null,
+                      traitDescription(raceTrait.traitId),
                     ]}
                     action={editable ? <DeleteButton onClick={() => setTraitToDelete(raceTrait)} /> : undefined}
                   />
@@ -157,7 +162,7 @@ const RaceViewTraits: FC<{
                   name={traitName(talent)}
                   trait={catalog.get(talent)}
                   isTalent
-                  details={[catalog.get(talent)?.description ?? null]}
+                  details={[traitDescription(talent)]}
                 />
               ))}
             </Rows>
