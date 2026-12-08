@@ -20,6 +20,7 @@ import {
   updateRealm,
   useApiNotify,
   WarbandFlawRow,
+  useTraitName,
 } from '@labcabrera-rmu/rmu-react-shared-lib';
 import {
   FLAW_FREQUENCIES,
@@ -54,6 +55,7 @@ const RealmViewWarbandFlaws: FC<{ realm: Realm; onRealmChange: (realm: Realm) =>
   onRealmChange,
 }) => {
   const { t } = useTranslation();
+  const traitName = useTraitName();
   const auth = useAuth();
   const notify = useApiNotify();
   const writable = canEditEntity(realm, auth);
@@ -74,7 +76,7 @@ const RealmViewWarbandFlaws: FC<{ realm: Realm; onRealmChange: (realm: Realm) =>
   }, []);
 
   const catalog = useMemo(() => new Map((flaws ?? []).map((flaw) => [flaw.id, flaw])), [flaws]);
-  const flawName = (id: string) => t(id, { defaultValue: catalog.get(id)?.name ?? id });
+  const flawName = (id: string) => traitName(id, catalog.get(id)?.name);
 
   if (!flaws) return <LoadingState />;
 
