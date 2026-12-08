@@ -11,6 +11,7 @@ import {
   Trait,
   useEntity,
   useNotify,
+  useTraitName,
 } from '@labcabrera-rmu/rmu-react-shared-lib';
 import { getTraitImage } from '../../services/trait-image-service';
 import TraitViewInfo from './TraitViewInfo';
@@ -18,6 +19,7 @@ import TraitViewInfo from './TraitViewInfo';
 export default function TraitViewPage() {
   const auth = useAuth();
   const { t } = useTranslation();
+  const traitName = useTraitName();
   const navigate = useNavigate();
   const location = useLocation();
   const notify = useNotify();
@@ -41,14 +43,14 @@ export default function TraitViewPage() {
         { name: t('home'), link: '/' },
         { name: t('core'), link: '/core' },
         { name: t('traits'), link: '/core/traits' },
-        { name: state.entity ? t(state.entity.name) : t('view') },
+        { name: state.entity ? traitName(state.entity.id, state.entity.name) : t('view') },
       ]}
       entity={state}
       technicalInfo={false}
       onEdit={editable ? (trait) => navigate(`/core/traits/edit/${trait.id}`, { state: { trait } }) : undefined}
       onDelete={editable ? onDelete : undefined}
       hero={(trait) => ({
-        title: t(trait.name),
+        title: traitName(trait.id, trait.name),
         overline: t(trait.category),
         image: getTraitImage(trait),
         chips: [

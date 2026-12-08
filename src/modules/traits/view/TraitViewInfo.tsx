@@ -1,12 +1,23 @@
 import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Box, Chip, Grid, Stack, Typography } from '@mui/material';
-import { ChipRow, EntityCard, Section, SectionLabel, Trait, traitPrerequisiteValues } from '@labcabrera-rmu/rmu-react-shared-lib';
+import {
+  ChipRow,
+  EntityCard,
+  Section,
+  SectionLabel,
+  Trait,
+  traitPrerequisiteValues,
+  useTraitDescription,
+  useTraitName,
+} from '@labcabrera-rmu/rmu-react-shared-lib';
 
 const TraitViewInfo: FC<{
   trait: Trait;
 }> = ({ trait }) => {
   const { t } = useTranslation();
+  const traitName = useTraitName();
+  const traitDescription = useTraitDescription();
 
   return (
     <Stack spacing={2}>
@@ -75,14 +86,16 @@ const TraitViewInfo: FC<{
           <SectionLabel>{t('trait-possible-flaws')}</SectionLabel>
           <ChipRow>
             {trait.possibleFlaws.map((flaw) => (
-              <Chip key={flaw} size="small" variant="outlined" label={t(flaw, { defaultValue: flaw })} />
+              <Chip key={flaw} size="small" variant="outlined" label={traitName(flaw)} />
             ))}
           </ChipRow>
         </Box>
       )}
 
       <Section title={t('description')}>
-        <Typography variant="body1">{trait.description}</Typography>
+        <Typography variant="body1" sx={{ whiteSpace: 'pre-line' }}>
+          {traitDescription(trait.id, trait.description)}
+        </Typography>
       </Section>
     </Stack>
   );
