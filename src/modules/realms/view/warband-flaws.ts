@@ -7,8 +7,19 @@ export const MAX_FLAW_WEIGHT = 100;
 /** A recruit gets mild flaws: the generated table stops at this tier, and the rows can raise it. */
 const GENERATED_MAX_TIER = 2;
 
-/** They only hinder some characters (a spellcaster, ranks in a skill) and a recruit has no profession yet. */
-const CONDITIONAL_FLAWS = ['mumbler', 'inglorious-failure', 'lack-of-scope', 'lack-of-time', 'inept'];
+/**
+ * They only hinder some characters: a spellcaster or ranks in a skill, and a recruit has no profession yet; or who has
+ * the talent they limit (Prodigy, Revenant).
+ */
+const CONDITIONAL_FLAWS = [
+  'mumbler',
+  'inglorious-failure',
+  'lack-of-scope',
+  'lack-of-time',
+  'inept',
+  'equipment-dependent',
+  'abomination',
+];
 
 const TEXT_SPECIALIZATION = 'text';
 
