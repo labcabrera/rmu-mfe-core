@@ -148,7 +148,7 @@ export default function RealmViewPage() {
               {realm.description}
             </Typography>
           )}
-          <RealmViewTabs realm={realm} />
+          <RealmViewTabs realm={realm} onRealmChange={state.setEntity} />
           <ImageSelectorDialog
             value={realm.imageUrl || undefined}
             open={imageDialogOpen}

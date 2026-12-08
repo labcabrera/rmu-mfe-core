@@ -7,13 +7,15 @@ import { AddButton, canEditEntity, imageBaseUrl, Realm } from '@labcabrera-rmu/r
 import RealmViewEnumerations from './RealmViewEnumerations';
 import RealmViewRaces from './RealmViewRaces';
 import RealmViewWarbandCosts from './RealmViewWarbandCosts';
+import RealmViewWarbandFlaws from './RealmViewWarbandFlaws';
 
 type RealmViewTabsProps = {
   realm: Realm;
+  onRealmChange: (realm: Realm) => void;
   initialTab?: number;
 };
 
-const RealmViewTabs: FC<RealmViewTabsProps> = ({ realm, initialTab = 0 }) => {
+const RealmViewTabs: FC<RealmViewTabsProps> = ({ realm, onRealmChange, initialTab = 0 }) => {
   const navigate = useNavigate();
   const { t } = useTranslation();
   const [value, setValue] = useState<number>(initialTab);
@@ -45,6 +47,7 @@ const RealmViewTabs: FC<RealmViewTabsProps> = ({ realm, initialTab = 0 }) => {
           <Tab label={t('religions')} />
           <Tab label={t('historic')} />
           <Tab label={t('warband-costs')} />
+          <Tab label={t('warband-flaws')} />
         </Tabs>
 
         <Box sx={{ ml: 2, display: value === 0 && writable ? 'block' : 'none' }}>
@@ -94,6 +97,10 @@ const RealmViewTabs: FC<RealmViewTabsProps> = ({ realm, initialTab = 0 }) => {
 
       <Box role="tabpanel" hidden={value !== 5} sx={{ p: 2 }}>
         {value === 5 && <RealmViewWarbandCosts realm={realm} />}
+      </Box>
+
+      <Box role="tabpanel" hidden={value !== 6} sx={{ p: 2 }}>
+        {value === 6 && <RealmViewWarbandFlaws realm={realm} onRealmChange={onRealmChange} />}
       </Box>
     </Box>
   );

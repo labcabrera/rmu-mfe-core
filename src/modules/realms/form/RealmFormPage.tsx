@@ -21,10 +21,10 @@ import RealmForm from './RealmForm';
 
 const isValid = (realm: Realm) => !!realm.name && !!realm.accessType && !!realm.magicPresence;
 
-// The form never sends the id: it is in the URL.
+// The form never sends the id (it is in the URL) nor the warband flaws, which have their own tab.
 const toForm = (realm: Realm) => {
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { id, ...rest } = realm;
+  const { id, warbandFlawTable, ...rest } = realm;
   return rest as unknown as Realm;
 };
 
