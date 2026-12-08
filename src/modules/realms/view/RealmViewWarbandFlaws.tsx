@@ -247,6 +247,8 @@ const RealmViewWarbandFlaws: FC<{ realm: Realm; onRealmChange: (realm: Realm) =>
         <Stack direction="row" sx={{ gap: 1, alignItems: 'center', flexWrap: 'wrap' }}>
           <Box sx={{ width: 320 }}>
             <EntityPicker<Trait>
+              // Empty again after each flaw added
+              key={rows[0]?.key ?? 'empty'}
               variant="select"
               hideImages
               label={t('warband-flaw-add')}
